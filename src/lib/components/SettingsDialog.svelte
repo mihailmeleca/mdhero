@@ -1,7 +1,7 @@
 <script lang="ts">
   import { X } from "@lucide/svelte";
   import { invoke } from "@tauri-apps/api/core";
-  import { settings } from "$lib/stores/settings";
+  import { settings, MIN_MAX_WIDTH, MAX_MAX_WIDTH } from "$lib/stores/settings";
   import { isMac } from "$lib/utils/platform";
   import { t, locale, setLocale, SUPPORTED_LOCALES, type Locale } from "$lib/i18n";
   import AILookupSettings from "./AILookupSettings.svelte";
@@ -54,6 +54,28 @@
       <div class="dialog-body">
         <section class="settings-section">
           <h3 class="section-title">{$t('settings.behavior')}</h3>
+
+          <label class="setting-row">
+            <div class="setting-text">
+              <span class="setting-label">{$t('settings.comfortableWidth')}</span>
+              <span class="setting-hint">{$t('settings.comfortableWidthHint')}</span>
+            </div>
+            <input
+              type="number"
+              min={MIN_MAX_WIDTH}
+              max={MAX_MAX_WIDTH}
+              step="1"
+              value={$settings.maxWidth}
+              oninput={(e) => {
+                const input = e.currentTarget;
+                if (input.value !== "" && input.validity.valid) {
+                  settings.update((s) => ({ ...s, maxWidth: input.valueAsNumber }));
+                }
+              }}
+              onblur={(e) => { e.currentTarget.value = String($settings.maxWidth); }}
+              class="setting-number"
+            />
+          </label>
 
           <label class="setting-row">
             <div class="setting-text">
@@ -358,7 +380,8 @@
     margin: 0;
   }
 
-  .setting-select {
+  .setting-select,
+  .setting-number {
     flex-shrink: 0;
     max-width: 220px;
     padding: 5px 8px;
@@ -371,13 +394,20 @@
     cursor: pointer;
   }
 
-  :global(html.dark) .setting-select {
+  .setting-number {
+    width: 96px;
+    cursor: text;
+  }
+
+  :global(html.dark) .setting-select,
+  :global(html.dark) .setting-number {
     background: #1c1c1e;
     border-color: #3a3a3c;
     color: #e5e5e7;
   }
 
-  .setting-select:focus {
+  .setting-select:focus,
+  .setting-number:focus {
     border-color: #0891B2;
   }
 

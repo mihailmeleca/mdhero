@@ -213,6 +213,8 @@
   "settings": {
     "title": "设置",
     "behavior": "行为",
+    "comfortableWidth": "舒适宽度（像素）",
+    "comfortableWidthHint": "舒适模式下的最大内容宽度。更改会立即保存并应用。",
     "closeOnEscape": "按 ESC 关闭",
     "closeOnEscapeHint": "按 ESC 关闭当前标签页。关闭最后一个标签页后退出应用。",
     "restoreTabs": "启动时恢复标签页",

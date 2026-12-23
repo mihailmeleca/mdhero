@@ -214,6 +214,8 @@
   "settings": {
     "title": "Configuración",
     "behavior": "Comportamiento",
+    "comfortableWidth": "Ancho cómodo (px)",
+    "comfortableWidthHint": "Ancho máximo del contenido en el modo cómodo. Los cambios se guardan y aplican inmediatamente.",
     "closeOnEscape": "Cerrar con Escape",
     "closeOnEscapeHint": "Pulsa ESC para cerrar la pestaña actual. La aplicación se cierra tras la última pestaña.",
     "restoreTabs": "Restaurar pestañas al iniciar",

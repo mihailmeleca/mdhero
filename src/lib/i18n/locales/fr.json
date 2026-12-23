@@ -214,6 +214,8 @@
   "settings": {
     "title": "Paramètres",
     "behavior": "Comportement",
+    "comfortableWidth": "Largeur confortable (px)",
+    "comfortableWidthHint": "Largeur maximale du contenu en mode confortable. Les modifications sont enregistrées et appliquées immédiatement.",
     "closeOnEscape": "Fermer avec Échap",
     "closeOnEscapeHint": "Appuyez sur Échap pour fermer l'onglet actif. L'application se ferme après le dernier onglet.",
     "restoreTabs": "Restaurer les onglets au démarrage",

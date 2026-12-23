@@ -214,6 +214,8 @@
   "settings": {
     "title": "Settings",
     "behavior": "Behavior",
+    "comfortableWidth": "Comfortable width (px)",
+    "comfortableWidthHint": "Maximum content width in comfortable mode. Changes are saved and applied immediately.",
     "closeOnEscape": "Close on Escape",
     "closeOnEscapeHint": "Press ESC to close the current tab. App quits after the last tab.",
     "restoreTabs": "Restore tabs on launch",

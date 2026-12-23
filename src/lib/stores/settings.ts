@@ -36,8 +36,8 @@ export const MIN_FONT_SIZE = 10;
 export const MAX_FONT_SIZE = 32;
 
 const DEFAULT_MAX_WIDTH = 720;
-const MIN_MAX_WIDTH = 560;
-const MAX_MAX_WIDTH = 3840;
+export const MIN_MAX_WIDTH = 560;
+export const MAX_MAX_WIDTH = 3840;
 const WIDE_MAX_WIDTH = "min(3840px, calc(100vw - clamp(48px, 8vw, 128px)))";
 
 /** Table-of-contents sidebar width bounds (#108). The minimum keeps a heading

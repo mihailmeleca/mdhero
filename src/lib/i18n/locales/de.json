@@ -214,6 +214,8 @@
   "settings": {
     "title": "Einstellungen",
     "behavior": "Verhalten",
+    "comfortableWidth": "Komfortable Breite (px)",
+    "comfortableWidthHint": "Maximale Inhaltsbreite im komfortablen Modus. Änderungen werden sofort gespeichert und angewendet.",
     "closeOnEscape": "Mit Esc schließen",
     "closeOnEscapeHint": "Drücken Sie Esc, um den aktuellen Tab zu schließen. Die App beendet sich nach dem letzten Tab.",
     "restoreTabs": "Tabs beim Start wiederherstellen",
