@@ -1,12 +1,15 @@
 <script lang="ts">
+  import { closeOnEscape } from "$lib/utils/dialog-escape";
   import { X } from "@lucide/svelte";
   import { invoke } from "@tauri-apps/api/core";
   import { settings, MIN_MAX_WIDTH, MAX_MAX_WIDTH } from "$lib/stores/settings";
-  import { isMac } from "$lib/utils/platform";
+  import { themeMode, type ThemeMode } from "$lib/stores/theme";
+  import { isMac, MOD } from "$lib/utils/platform";
   import { t, locale, setLocale, SUPPORTED_LOCALES, type Locale } from "$lib/i18n";
   import AILookupSettings from "./AILookupSettings.svelte";
 
   let { visible = $bindable(false) }: { visible: boolean } = $props();
+  let backdrop = $state<HTMLElement>();
 
   // Not in the settings store: a new launch decides whether to join this
   // window before its webview exists, so Rust owns this one (#71).
@@ -31,18 +34,13 @@
   function handleBackdropClick(e: MouseEvent) {
     if (e.target === e.currentTarget) visible = false;
   }
-
-  function handleKeydown(e: KeyboardEvent) {
-    if (e.key === "Escape") {
-      e.stopPropagation();
-      visible = false;
-    }
-  }
 </script>
 
+<svelte:window onkeydowncapture={(e) => closeOnEscape(e, backdrop, () => (visible = false))} />
+
 {#if visible}
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div class="dialog-backdrop" onclick={handleBackdropClick} onkeydown={handleKeydown}>
+  <!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
+  <div class="dialog-backdrop" bind:this={backdrop} onclick={handleBackdropClick}>
     <div class="dialog">
       <div class="dialog-header">
         <h2 class="dialog-title">{$t('settings.title')}</h2>
@@ -75,6 +73,22 @@
               onblur={(e) => { e.currentTarget.value = String($settings.maxWidth); }}
               class="setting-number"
             />
+          </label>
+
+          <label class="setting-row">
+            <div class="setting-text">
+              <span class="setting-label">{$t('settings.theme')}</span>
+              <span class="setting-hint">{$t('settings.themeHint')}</span>
+            </div>
+            <select
+              class="setting-select"
+              value={$themeMode}
+              onchange={(e) => themeMode.set(e.currentTarget.value as ThemeMode)}
+            >
+              <option value="system">{$t('settings.themeSystem')}</option>
+              <option value="light">{$t('settings.themeLight')}</option>
+              <option value="dark">{$t('settings.themeDark')}</option>
+            </select>
           </label>
 
           <label class="setting-row">
@@ -162,6 +176,32 @@
 
           <label class="setting-row">
             <div class="setting-text">
+              <span class="setting-label">{$t('settings.hardLineBreaks')}</span>
+              <span class="setting-hint">{$t('settings.hardLineBreaksHint')}</span>
+            </div>
+            <input
+              type="checkbox"
+              checked={$settings.hardLineBreaks}
+              onchange={(e) => settings.update((s) => ({ ...s, hardLineBreaks: e.currentTarget.checked }))}
+              class="setting-switch"
+            />
+          </label>
+
+          <label class="setting-row">
+            <div class="setting-text">
+              <span class="setting-label">{$t('settings.zenMode')}</span>
+              <span class="setting-hint">{$t('settings.zenModeHint', { mod: MOD })}</span>
+            </div>
+            <input
+              type="checkbox"
+              checked={$settings.zenMode}
+              onchange={(e) => settings.update((s) => ({ ...s, zenMode: e.currentTarget.checked }))}
+              class="setting-switch"
+            />
+          </label>
+
+          <label class="setting-row">
+            <div class="setting-text">
               <span class="setting-label">{$t('settings.autoCheckUpdates')}</span>
               <span class="setting-hint">{$t('settings.autoCheckUpdatesHint')}</span>
             </div>
@@ -201,6 +241,21 @@
               onchange={(e) => settings.update((s) => ({ ...s, syntaxHighlighting: e.currentTarget.checked }))}
               class="setting-switch"
             />
+          </label>
+
+          <label class="setting-row">
+            <div class="setting-text">
+              <span class="setting-label">{$t('settings.splitPreviewSide')}</span>
+              <span class="setting-hint">{$t('settings.splitPreviewSideHint')}</span>
+            </div>
+            <select
+              class="setting-select"
+              value={$settings.splitPreviewSide}
+              onchange={(e) => settings.update((s) => ({ ...s, splitPreviewSide: e.currentTarget.value === "left" ? "left" : "right" }))}
+            >
+              <option value="right">{$t('settings.splitPreviewRight')}</option>
+              <option value="left">{$t('settings.splitPreviewLeft')}</option>
+            </select>
           </label>
         </section>
 
